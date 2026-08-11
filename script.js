@@ -1,7 +1,7 @@
-let transactions = [];
+let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
 
 function addTransaction() {
-    const description = document.getElementById("description").value;
+    const description = document.getElementById("description").value.trim();
     const amount = Number(document.getElementById("amount").value);
     const type = document.getElementById("type").value;
 
@@ -19,10 +19,24 @@ function addTransaction() {
 
     transactions.push(transaction);
 
+    saveTransactions();
     updateTracker();
 
     document.getElementById("description").value = "";
     document.getElementById("amount").value = "";
+}
+
+function deleteTransaction(id) {
+    transactions = transactions.filter(function(transaction) {
+        return transaction.id !== id;
+    });
+
+    saveTransactions();
+    updateTracker();
+}
+
+function saveTransactions() {
+    localStorage.setItem("transactions", JSON.stringify(transactions));
 }
 
 function updateTracker() {
@@ -44,7 +58,13 @@ function updateTracker() {
         const li = document.createElement("li");
 
         li.innerHTML = `
-            ${transaction.description} - ₹${transaction.amount}
+            <span>
+                ${transaction.description} - ₹${transaction.amount}
+            </span>
+
+            <button onclick="deleteTransaction(${transaction.id})">
+                Delete
+            </button>
         `;
 
         transactionList.appendChild(li);
@@ -56,3 +76,5 @@ function updateTracker() {
     document.getElementById("expense").textContent = `₹${expense}`;
     document.getElementById("balance").textContent = `₹${balance}`;
 }
+
+updateTracker();

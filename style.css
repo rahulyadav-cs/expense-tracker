@@ -114,4 +114,20 @@ button:hover {
     padding: 12px;
     margin-bottom: 8px;
     border-radius: 8px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+#transactionList li button {
+    width: auto;
+    margin: 0;
+    padding: 8px 14px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
 }

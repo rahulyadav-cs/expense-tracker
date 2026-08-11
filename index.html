@@ -1,10 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Expense Tracker</title>
+    <meta name="description"
+        content="Expense Tracker - A simple and responsive personal finance management application">
+
+    <title>Expense Tracker | Rahul Yadav</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -13,32 +17,36 @@
 
     <div class="container">
 
+        <!-- Header -->
         <h1>Expense Tracker</h1>
         <p>Manage your income and expenses easily.</p>
 
-        <!-- Balance Section -->
+
+        <!-- Balance Card -->
         <div class="balance-card">
             <h2>Total Balance</h2>
             <h3 id="balance">₹0</h3>
         </div>
 
-        <!-- Income & Expense -->
+
+        <!-- Income & Expense Summary -->
         <div class="summary">
 
-            <div class="income">
+            <div class="summary-card income-card">
                 <h3>Income</h3>
                 <p id="income">₹0</p>
             </div>
 
-            <div class="expense">
+            <div class="summary-card expense-card">
                 <h3>Expense</h3>
                 <p id="expense">₹0</p>
             </div>
 
         </div>
 
+
         <!-- Add Transaction -->
-        <div class="transaction-form">
+        <div class="form-card">
 
             <h2>Add Transaction</h2>
 
@@ -52,11 +60,12 @@
                 type="number"
                 id="amount"
                 placeholder="Enter amount"
+                min="1"
             >
 
             <select id="type">
-                <option value="income">Income</option>
-                <option value="expense">Expense</option>
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
             </select>
 
             <button onclick="addTransaction()">
@@ -65,18 +74,24 @@
 
         </div>
 
+
         <!-- Transaction History -->
-        <div class="history">
+        <div class="transactions">
 
             <h2>Transaction History</h2>
 
-            <ul id="transactionList"></ul>
+            <div id="transaction-list">
+                <p>No transactions yet.</p>
+            </div>
 
         </div>
 
     </div>
 
+
+    <!-- JavaScript -->
     <script src="script.js"></script>
 
 </body>
+
 </html>

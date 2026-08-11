@@ -104,3 +104,5 @@ function displayTransactions() {
 }
 
 updateTracker();
+
+console.log("Expense Tracker JavaScript is working!");
